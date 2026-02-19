@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
+import { getApiUrl } from '@/lib/api'
 
 const AuthContext = createContext(undefined)
 
@@ -17,7 +18,7 @@ export function AuthProvider({ children }) {
   const signUp = async (email, password) => {
     setLoading(true)
     try {
-      const response = await fetch('http://localhost/lostfound/signup.php', {
+      const response = await fetch(getApiUrl('/signup.php'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -39,7 +40,7 @@ export function AuthProvider({ children }) {
   const signIn = async (email, password) => {
     setLoading(true)
     try {
-      const response = await fetch('http://localhost/lostfound/signin.php', {
+      const response = await fetch(getApiUrl('/signin.php'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { getApiUrl } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -119,7 +120,7 @@ formData.append('contactPhone', normalizedPhone || '')
 
       if (image) formData.append('image', image)
 
-      const response = await fetch('http://localhost/lostfound/report_item.php', {
+      const response = await fetch(getApiUrl('/report_item.php'), {
         method: 'POST',
         body: formData
       })

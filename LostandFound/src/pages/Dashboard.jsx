@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle } from 'lucide-react'
+import { getApiUrl } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -82,7 +83,7 @@ const hideMatch = async (matchId) => {
   const loadData = async () => {
     try {
       setLoading(true)
-      const res = await fetch(`http://localhost/lostfound/dashboard.php?userId=${user.id}`)
+      const res = await fetch(getApiUrl(`/dashboard.php?userId=${user.id}`))
       const data = await res.json()
       console.log("Dashboard data:", data)
 
@@ -109,7 +110,7 @@ const handleDelete = async (itemId) => {
     setDeleting(itemId);
 
     // Send DELETE request to backend
-    const res = await fetch(`http://localhost/lostfound/delete_item.php?id=${itemId}`, {
+    const res = await fetch(getApiUrl(`/delete_item.php?id=${itemId}`), {
       method: 'DELETE'
     });
 

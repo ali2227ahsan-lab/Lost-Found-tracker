@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { getApiUrl } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -79,7 +80,7 @@ const isValidPassword = (value) =>
     setLoading(true)
 
     try {
-      const res = await fetch('http://localhost/lostfound/signup.php', {
+      const res = await fetch(getApiUrl('/signup.php'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
